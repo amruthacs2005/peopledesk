@@ -1,0 +1,9 @@
+{
+  "name": "peopledesk-hrms",
+  "version": "1.0.0",
+  "description": "PeopleDesk HRMS - Node.js + SQLite full-stack demo (dummy data only)",
+  "main": "server.js",
+  "scripts": { "start": "node --no-warnings server.js" },
+  "engines": { "node": ">=22.13" },
+  "license": "MIT"
+}

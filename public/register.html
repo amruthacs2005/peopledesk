@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account – PeopleDesk HRMS</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="auth">
+<div class="aside"><a class="brand" href="index.html"><i style="background:rgba(255,255,255,.2)">P</i>PeopleDesk</a>
+<div><h2>Join PeopleDesk in under a minute</h2><ul><li>✔ Register with your work email</li><li>✔ An administrator reviews and approves your request</li><li>✔ Once approved, you get your own employee profile and portal</li></ul></div>
+<small>Demo environment · dummy data only</small></div>
+<div class="form"><div class="pal" id="pal"></div><div class="box">
+<a href="login.html" style="color:var(--mu);font-size:14px">← Back to login</a>
+<h1 style="margin-top:14px">Create account</h1><p style="color:var(--mu);margin:0">New registrations stay pending until an Admin approves them.</p>
+<form id="regForm" novalidate>
+<label for="rname">Full name</label><input id="rname" placeholder="Jane Doe" autocomplete="name">
+<label for="remail">Work email</label><input id="remail" type="email" placeholder="jane@company.com" autocomplete="email">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label for="rrole">Role requested</label><select id="rrole" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit"><option value="employee">Employee</option><option value="hr">HR Executive</option></select></div>
+<div><label for="rdept">Department</label><select id="rdept" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit"><option>HR</option><option>IT</option><option>Finance</option><option>Sales</option><option selected>Operations</option></select></div></div>
+<label for="rpw">Password</label><input id="rpw" type="password" placeholder="8+ characters, letter &amp; number" autocomplete="new-password">
+<label for="rpw2">Confirm password</label><input id="rpw2" type="password" placeholder="Repeat password" autocomplete="new-password">
+<div class="err" id="rerr"></div>
+<button class="btn" style="width:100%;justify-content:center;margin-top:18px" type="submit">Create account</button></form>
+<div id="rok" style="display:none;margin-top:24px;padding:22px;border-radius:16px;background:color-mix(in srgb,var(--ok) 12%,transparent);text-align:center"><div style="font-size:38px">🎉</div><h3 style="margin:6px 0">Registration submitted</h3><p style="color:var(--mu);margin:0 0 14px">Your account is pending approval. Ask an Admin to approve it (Admin portal → Users &amp; Access), then sign in.</p><a class="btn" href="login.html">Go to login</a></div>
+<p style="text-align:center;margin-top:18px;color:var(--mu);font-size:14px">Already registered? <a href="login.html" style="color:var(--pr);font-weight:600">Sign in</a></p>
+</div></div></div>
+<script src="js/site.js"></script></body></html>

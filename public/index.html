@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeopleDesk – Modern HRMS for HR Operations</title>
+<meta name="description" content="PeopleDesk HRMS: employee database, attendance, leave, payroll, onboarding and reports in one platform.">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<nav class="top"><div class="wrap"><a class="brand" href="#"><i>P</i>PeopleDesk</a>
+<div class="links"><a href="#features">Features</a><a href="#roles">Roles</a><a href="#how">How it works</a><a href="#stats">Why us</a><a href="#faq">FAQ</a></div>
+<div class="nav-r"><div class="pal" id="pal"></div><button class="ic" onclick="toggleTheme()" aria-label="Toggle theme">◐</button><a class="btn g s" href="login.html">Log in</a><a class="btn s" href="register.html">Register</a></div></div></nav>
+
+<header class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap">
+<div><span class="pill">✨ HR operations, simplified</span>
+<h1>One platform for your entire <em>employee lifecycle</em></h1>
+<p class="lead">Manage employee records, attendance, leave, payroll with PF &amp; ESI, onboarding and reports from a single, secure HRMS built for HR teams.</p>
+<div class="cta"><a class="btn" href="login.html">Open the demo →</a><a class="btn g" href="register.html">Create account</a></div>
+<div class="trust"><span>✔ Secure role-based access</span><span>✔ Statutory payroll</span><span>✔ Live reports</span></div></div>
+<div style="position:relative"><span class="chip c1">✔ Payroll processed</span><span class="chip c2">🔔 3 leave requests</span><div class="mock"><div class="row"><div class="k"><small>Employees</small><b>248</b></div><div class="k"><small>Attendance</small><b>94.2%</b></div><div class="k"><small>Net payroll</small><b>₹1.2 Cr</b></div></div>
+<div class="bars"><i style="--h:55%"></i><i style="--h:72%"></i><i style="--h:48%"></i><i style="--h:88%"></i><i style="--h:65%"></i><i style="--h:95%"></i><i style="--h:78%"></i></div></div></div></div></header>
+
+<section id="features"><div class="wrap"><div class="head reveal"><span class="pill">Features</span><h2>Everything HR needs, in one place</h2><p>Six connected modules that share one source of truth, so data is entered once and flows everywhere.</p></div>
+<div class="grid">
+<div class="card reveal"><div class="e">👥</div><h3>Employee database</h3><p>Central profiles with ID, designation, department, joining date and contacts. Search, filter and update in seconds.</p></div>
+<div class="card reveal"><div class="e">🗓</div><h3>Attendance</h3><p>Daily register with present, absent, late, leave and weekly offs. Auto-calculated working days and attendance %.</p></div>
+<div class="card reveal"><div class="e">🌴</div><h3>Leave management</h3><p>Casual, sick and earned leave with live balances, validation and monthly summaries.</p></div>
+<div class="card reveal"><div class="e">₹</div><h3>Payroll</h3><p>Gross-to-net with allowances, PF, ESI, professional tax and loss-of-pay driven by attendance.</p></div>
+<div class="card reveal"><div class="e">✅</div><h3>Onboarding</h3><p>Joining-document and induction checklists with progress tracking for every new hire.</p></div>
+<div class="card reveal"><div class="e">📊</div><h3>HR reports</h3><p>Employee master, attendance, leave, payroll and joiners/exits reports at the click of a button.</p></div>
+</div></div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="pill">Workflow</span><h2>From hire to payslip in four steps</h2></div>
+<div class="grid">
+<div class="card step reveal"><div class="n">1</div><h3>Onboard</h3><p>Collect documents and create the employee record.</p></div>
+<div class="card step reveal"><div class="n">2</div><h3>Track</h3><p>Record attendance and approve leave through the month.</p></div>
+<div class="card step reveal"><div class="n">3</div><h3>Process</h3><p>Lock attendance and compute payroll with statutory deductions.</p></div>
+<div class="card step reveal"><div class="n">4</div><h3>Report</h3><p>Share reports and keep a clean audit trail.</p></div></div></div></section>
+
+<section id="roles" style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="pill">Roles &amp; access</span><h2>The right access for everyone</h2><p>Three portals with clearly separated permissions. New users register and wait for Admin approval.</p></div>
+<div class="grid">
+<div class="card role reveal"><span class="badge">ADMIN</span><h3>Full control</h3><ul><li>Everything HR can do</li><li>Approve or reject registrations</li><li>Assign roles and departments</li><li>Delete employees &amp; reset data</li></ul></div>
+<div class="card role reveal"><span class="badge b2">HR</span><h3>HR operations</h3><ul><li>Employee database (add / edit)</li><li>Edit attendance &amp; manage leave</li><li>Payroll, onboarding &amp; reports</li><li>No user management</li></ul></div>
+<div class="card role reveal"><span class="badge b3">EMPLOYEE</span><h3>Self-service</h3><ul><li>Personal dashboard</li><li>View own attendance</li><li>Apply for leave &amp; see balances</li><li>View own payslip only</li></ul></div></div></div></section>
+<section id="stats" style="padding-top:0"><div class="wrap"><div class="band reveal">
+<div><b data-count="10" data-sfx="x">0</b><span>Faster HR processing</span></div><div><b data-count="99" data-sfx="%">0</b><span>Payroll accuracy</span></div><div><b data-count="6">0</b><span>Integrated modules</span></div><div><b data-count="3">0</b><span>Role-based portals</span></div></div></div></section>
+
+<section id="tech" style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="pill">Under the hood</span><h2>A real backend, not just a mock-up</h2><p>A Node.js REST API with a SQLite database, secure sign-in and role-based permissions enforced on the server.</p></div>
+<div class="grid"><div class="card reveal"><div class="e">⚙️</div><h3>Node.js REST API</h3><p>Clean endpoints for employees, attendance, leave, onboarding and user management.</p></div>
+<div class="card reveal"><div class="e">🗄️</div><h3>SQLite database</h3><p>All records persist in one file, data/hrms.db, so they survive restarts and are shared by every user.</p></div>
+<div class="card reveal"><div class="e">🔐</div><h3>Secure authentication</h3><p>Passwords are salted and hashed with scrypt. Sessions use signed, expiring tokens.</p></div>
+<div class="card reveal"><div class="e">🛡️</div><h3>Server-side permissions</h3><p>Every API call is checked against the user's role, so access rules cannot be bypassed from the browser.</p></div></div>
+<div class="tech reveal"><span>Node.js</span><span>SQLite</span><span>REST API</span><span>scrypt hashing</span><span>HMAC tokens</span><span>Vanilla JS</span></div></div></section>
+<section id="faq" style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="pill">FAQ</span><h2>Common questions</h2></div>
+<details><summary>How does an HRMS simplify HR operations?</summary><p>It replaces scattered spreadsheets with one system: data is entered once, calculations are automated, and reports are generated instantly.</p></details>
+<details><summary>How are PF and ESI handled?</summary><p>PF is 12% of basic (ceiling ₹15,000); ESI applies when gross is ₹21,000 or below (0.75% employee, 3.25% employer). Both are computed automatically in payroll.</p></details>
+<details><summary>Is employee data kept confidential?</summary><p>Access is role-based: Admin and HR see everything, employees see only their own attendance, leave and payslip.</p></details>
+<details><summary>Is this using real employee data?</summary><p>No. This is a demo with dummy data stored in a local SQLite database on the machine running the server.</p></details></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="final reveal"><h2>Ready to see PeopleDesk in action?</h2><p>Log in as Admin, HR or Employee using the demo credentials.</p><a class="btn" href="login.html">Go to login →</a> <a class="btn" href="register.html" style="background:rgba(255,255,255,.18);color:#fff">Register</a></div></div></section>
+<footer><div class="wrap"><span>© 2026 PeopleDesk HRMS · Demo project · dummy data only</span><span>Employee data · Attendance · Leave · Payroll · Reports</span></div></footer>
+<script src="js/site.js"></script></body></html>

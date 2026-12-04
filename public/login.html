@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in – PeopleDesk HRMS</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="auth">
+<div class="aside"><a class="brand" href="index.html"><i style="background:rgba(255,255,255,.2)">P</i>PeopleDesk</a>
+<div><h2>Welcome back to your HR command centre</h2><ul><li>✔ Employee records, attendance &amp; leave</li><li>✔ Payroll with PF, ESI &amp; professional tax</li><li>✔ Onboarding checklists &amp; live reports</li></ul></div>
+<small>Demo environment · dummy data only</small></div>
+<div class="form"><div class="pal" id="pal"></div><div class="box">
+<a href="index.html" style="color:var(--mu);font-size:14px">← Back to home</a>
+<h1 style="margin-top:14px">Sign in</h1><p style="color:var(--mu);margin:0">Choose your role and enter your credentials.</p>
+<div class="tabs"><button type="button" data-r="admin" class="on">Admin</button><button type="button" data-r="hr">HR</button><button type="button" data-r="employee">Employee</button></div>
+<form id="loginForm" novalidate>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="you@company.com">
+<label for="pw">Password</label><div class="in"><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" id="eye" aria-label="Show password">👁</button></div>
+<div style="text-align:right;margin-top:8px"><a href="#" id="forgot" style="color:var(--pr);font-size:13px">Forgot password?</a></div>
+<div class="err" id="err"></div>
+<button class="btn" id="go" style="width:100%;justify-content:center;margin-top:18px" type="submit">Sign in</button></form>
+<div class="demo" id="hint"></div>
+<p style="text-align:center;margin-top:18px;color:var(--mu);font-size:14px">New to PeopleDesk? <a href="register.html" style="color:var(--pr);font-weight:600">Create an account</a></p>
+</div></div></div>
+<script src="js/site.js"></script></body></html>

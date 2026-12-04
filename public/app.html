@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard – PeopleDesk HRMS</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2333;--mu:#6b7690;--bd:#e3e8f2;--pr:#4f46e5;--pr2:#7c3aed;--ok:#16a34a;--er:#dc2626;--wa:#d97706;--sb:#141a2e;--sbt:#aab3cc;--sh:0 4px 18px rgba(30,40,90,.07);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1220;--card:#171d33;--tx:#e8ecf8;--mu:#8f9ab8;--bd:#262e4a;--sb:#0a0e1b;--sh:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1220;--card:#171d33;--tx:#e8ecf8;--mu:#8f9ab8;--bd:#262e4a;--sb:#0a0e1b;--sh:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex}
+aside{width:232px;background:var(--sb);color:var(--sbt);padding:20px 14px;display:flex;flex-direction:column;gap:4px;flex-shrink:0;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;font-size:17px;padding:0 8px 18px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pr),var(--pr2));display:grid;place-items:center;font-style:normal}
+aside button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;display:flex;gap:10px;align-items:center;font-weight:500}
+aside button:hover{background:rgba(255,255,255,.07);color:#fff}
+aside button.on{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.4)}
+main{flex:1;min-width:0;overflow:auto;padding:26px 30px}
+h1{margin:0;font-size:24px}h2{font-size:16px;margin:0 0 12px}.sub{color:var(--mu);margin:2px 0 20px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:var(--sh);margin-bottom:18px}
+.kpi b{display:block;font-size:28px;margin-top:4px}.kpi span{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.kpi{border-top:4px solid var(--pr)}.kpi:nth-child(2){border-color:var(--ok)}.kpi:nth-child(3){border-color:var(--wa)}.kpi:nth-child(4){border-color:var(--pr2)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mu);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:9px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}tr:hover td{background:color-mix(in srgb,var(--pr) 5%,transparent)}
+.btn{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border:0;border-radius:10px;padding:9px 16px;font:600 13px inherit;cursor:pointer}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.s{padding:5px 10px;font-size:12px}.btn.d{background:var(--er)}
+input,select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;font:inherit;min-width:0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600;background:color-mix(in srgb,var(--pr) 14%,transparent);color:var(--pr)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.tag.er{background:color-mix(in srgb,var(--er) 15%,transparent);color:var(--er)}.tag.wa{background:color-mix(in srgb,var(--wa) 16%,transparent);color:var(--wa)}
+.cell{width:30px;height:26px;border:0;border-radius:6px;font:600 10px inherit;cursor:pointer;color:#fff;padding:0}
+.P{background:var(--ok)}.LT{background:var(--wa)}.A{background:var(--er)}.L{background:var(--pr)}.WO{background:var(--mu);opacity:.55}
+.sticky{position:sticky;left:0;background:var(--card);z-index:1}
+.pb{height:8px;border-radius:9px;background:var(--bd);overflow:hidden}.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--pr2))}
+.hb{display:grid;grid-template-columns:100px 1fr 30px;gap:10px;align-items:center;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+details{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--card)}summary{cursor:pointer;font-weight:600}details p{color:var(--mu);margin:8px 0 0}
+dialog{border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);padding:22px;width:min(480px,92vw)}dialog::backdrop{background:rgba(10,14,30,.55)}
+dialog label{display:block;font-size:12px;color:var(--mu);margin-top:10px}dialog input,dialog select{width:100%}
+#toast{position:fixed;right:20px;bottom:20px;background:var(--sb);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
+@media(max-width:820px){body{flex-direction:column}aside{width:100%;flex-direction:row;overflow-x:auto;padding:10px;flex-shrink:0}.logo{display:none}aside button{white-space:nowrap}main{padding:18px 14px}.two{grid-template-columns:1fr}}
+@media print{aside,.bar,.btn{display:none}}
+body{background:radial-gradient(1000px 500px at 85% -10%,color-mix(in srgb,var(--pr) 14%,transparent),transparent),var(--bg)}aside{background:linear-gradient(185deg,#141a2e,#241552)}
+.card{transition:.25s}.card:hover{transform:translateY(-3px)}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:16px;background:linear-gradient(120deg,#4f46e5,#7c3aed 60%,#c026d3);color:#fff;border-radius:22px;padding:28px 32px;margin-bottom:22px;box-shadow:0 16px 36px rgba(79,70,229,.35);position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.14)}.banner h1{margin:4px 0}.banner p{margin:0;opacity:.85}
+.rolechip{background:rgba(255,255,255,.2);padding:6px 14px;border-radius:99px;font-weight:700;font-size:12px;letter-spacing:.08em;position:relative;z-index:1}
+.kpi b{background:linear-gradient(90deg,var(--pr),var(--pr2));-webkit-background-clip:text;background-clip:text;color:transparent}
+main>*{animation:fi .45s ease both}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bd) 22%,transparent)}body:not([data-role=admin]) .adm{display:none}
+
+:root[data-palette=ocean]{--pr:#0891b2;--pr2:#2563eb}:root[data-palette=emerald]{--pr:#059669;--pr2:#0d9488}:root[data-palette=sunset]{--pr:#f97316;--pr2:#db2777}
+aside{background:linear-gradient(185deg,#141a2e,color-mix(in srgb,var(--pr2) 32%,#141a2e))}.banner{background:linear-gradient(120deg,var(--pr),var(--pr2))}
+.pal{display:flex;gap:8px}.pal b{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.55);transition:.2s}.pal b:hover{transform:scale(1.25)}
+.card{background:color-mix(in srgb,var(--card) 90%,transparent)}.card:before{content:"";display:block;position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--pr),var(--pr2));opacity:0;transition:.25s}.card{position:relative;overflow:hidden}.card:hover:before{opacity:1}
+</style></head><body>
+<aside id="nav"></aside><main id="app"></main><div id="toast"></div>
+<dialog id="dlg"></dialog>
+<script>
+const SES=JSON.parse(localStorage.getItem('pd_session')||'null')||(location.replace('login.html'),{role:'guest',name:'Guest',empId:''});
+const M='November 2026',D=30,DEPTS=['HR','IT','Finance','Sales','Operations'];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),KEY='peopledesk_hrms_v1';
+const ENT={CL:12,SL:12,EL:15};
+function seed(){
+ const E=[['Aarav Sharma','HR Manager','HR','2022-04-11',45000],['Priya Nair','Software Engineer','IT','2023-01-16',38000],['Rohan Gupta','Accountant','Finance','2023-06-05',28000],['Sneha Reddy','Sales Executive','Sales','2024-02-12',12000],['Karthik Iyer','Support Associate','Operations','2024-08-19',15000],['Meera Joshi','QA Engineer','IT','2026-11-03',32000],['Vikram Singh','Sales Manager','Sales','2021-09-27',52000],['Ananya Das','HR Executive','HR','2026-11-10',24000],['Imran Khan','Ops Supervisor','Operations','2022-12-01',30000],['Divya Menon','Finance Analyst','Finance','2023-10-09',34000]]
+ .map((e,i)=>({id:'EMP'+String(i+1).padStart(3,'0'),name:e[0],des:e[1],dept:e[2],doj:e[3],basic:e[4],phone:'+91 98'+(40000000+i*1234567).toString().slice(0,8),email:e[0].toLowerCase().replace(' ','.')+'@example.com',status:i==9?'Exited':'Active',exit:i==9?'2026-11-25':''}));
+ let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280,att={};
+ E.forEach(e=>att[e.id]=Array.from({length:D},(_,d)=>{if(new Date(2026,10,d+1).getDay()==0)return'WO';const x=r();return x<.83?'P':x<.91?'LT':x<.97?'A':'P'}));
+ const leaves=[['EMP001','CL','2026-11-12','2026-11-13'],['EMP002','SL','2026-11-18','2026-11-19'],['EMP003','EL','2026-11-23','2026-11-25'],['EMP004','CL','2026-11-05','2026-11-05'],['EMP005','SL','2026-11-26','2026-11-26'],['EMP001','EL','2026-10-05','2026-10-08'],['EMP002','CL','2026-09-14','2026-09-14']].map((l,i)=>({id:i+1,emp:l[0],type:l[1],from:l[2],to:l[3]}));
+ const st={emps:E,att,leaves,onb:{EMP006:{offer:1,appt:1,id:1},EMP008:{offer:1}}};st.leaves.forEach(l=>applyLeave(st,l));return st}
+function days(f,t){let n=0;for(let d=new Date(f);d<=new Date(t);d.setDate(d.getDate()+1))if(d.getDay()!=0)n++;return n}
+function applyLeave(st,l){for(let d=new Date(l.from);d<=new Date(l.to);d.setDate(d.getDate()+1))if(d.getFullYear()==2026&&d.getMonth()==10&&d.getDay()!=0&&st.att[l.emp])st.att[l.emp][d.getDate()-1]='L'}
+let S={emps:[],att:{},leaves:[],onb:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+const stats=id=>{const a=S.att[id]||[],c=k=>a.filter(x=>x==k).length,w=D-c('WO'),p=c('P')+c('LT');return{w,p,ab:c('A'),lv:c('L'),late:c('LT'),pct:w?p/w*100:0}};
+const bal=id=>{const u={CL:0,SL:0,EL:0};S.leaves.filter(l=>l.emp==id).forEach(l=>u[l.type]+=days(l.from,l.to));return{u,b:{CL:ENT.CL-u.CL,SL:ENT.SL-u.SL,EL:ENT.EL-u.EL}}};
+function pay(e){const b=e.basic,hra=b*.4,conv=1600,sp=b*.2,g=b+hra+conv+sp,s=stats(e.id),lop=g/30*s.ab,pf=.12*Math.min(b,15000),esi=g<=21000?g*.0075:0,pt=g>25000?200:0;return{b,hra,conv,sp,g,lop,pf,esi,pt,ded:lop+pf+esi+pt,net:g-lop-pf-esi-pt,epf:pf,eesi:g<=21000?g*.0325:0,ab:s.ab}}
+const payEmps=()=>isE?LIST():S.emps.slice(0,5);
+const NAV=[['dash','▦','Dashboard'],['emp','👥','Employees'],['att','🗓','Attendance'],['lv','🌴','Leave'],['pay','₹','Payroll'],['onb','✅','Onboarding'],['rep','📊','Reports'],['faq','💡','HRMS Workflow']];
+let view='dash',rtab='master',fdept='All',q='',oemp='EMP006';
+function nav(){$('#nav').innerHTML='<div class="logo"><i>P</i>PeopleDesk</div>'+NAV.map(n=>`<button class="${view==n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('')+'<div style="flex:1"></div><button onclick="theme()">◐ Toggle theme</button><button onclick="if(confirm(\'Reset all demo data?\')){S=seed();save();render()}">↺ Reset demo data</button>'}
+function theme(){const r=document.documentElement;r.dataset.theme=(r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))=='dark'?'light':'dark'}
+const go=v=>{view=v;render()};
+const head=(t,s,x='')=>`<div class="top"><div><h1>${t}</h1><p class="sub">${s}</p></div><div class="bar">${x}</div></div>`;
+const tbl=(h,rows)=>`<div class="tw"><table><thead><tr>${h.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="'+h.length+'">No records</td></tr>'}</tbody></table></div>`;
+const stag=s=>`<span class="tag ${s=='Active'?'ok':'er'}">${s}</span>`;
+const V={
+dash(){const a=S.emps.filter(e=>e.status=='Active'),av=a.reduce((s,e)=>s+stats(e.id).pct,0)/a.length,np=payEmps().reduce((s,e)=>s+pay(e).net,0);
+ const dc=DEPTS.map(d=>[d,S.emps.filter(e=>e.dept==d&&e.status=='Active').length]);
+ return banner()+`<div class="grid"><div class="card kpi"><span>Active employees</span><b>${a.length}</b></div><div class="card kpi"><span>Avg attendance</span><b>${av.toFixed(1)}%</b></div><div class="card kpi"><span>Leave requests</span><b>${S.leaves.length}</b></div><div class="card kpi"><span>Net payroll (5 emp)</span><b>${inr(np)}</b></div></div>
+ <div class="two"><div class="card"><h2>Headcount by department</h2>${dc.map(d=>`<div class="hb"><span>${d[0]}</span><div class="pb"><i style="width:${d[1]/Math.max(1,...dc.map(x=>x[1]))*100}%"></i></div><b>${d[1]}</b></div>`).join('')}</div>
+ <div class="card"><h2>Attention needed</h2>${a.filter(e=>{const s=stats(e.id);return s.late>=3||s.ab>=2}).map(e=>`<div class="chk"><span>${esc(e.name)}</span><span class="tag wa">${stats(e.id).late} late · ${stats(e.id).ab} absent</span></div>`).join('')||'No flags this month'}</div></div>`},
+emp(){const L=S.emps.filter(e=>(fdept=='All'||e.dept==fdept)&&(e.name+e.id+e.des).toLowerCase().includes(q.toLowerCase()));
+ return head('Employee Database','Add, edit, search and categorise employee records','<button class="btn" onclick="empForm()">+ Add employee</button>')+`<div class="card"><div class="bar"><input placeholder="Search name, ID, designation" value="${esc(q)}" oninput="q=this.value;render(1)" id="sq"><select onchange="fdept=this.value;render()">${['All',...DEPTS].map(d=>`<option ${d==fdept?'selected':''}>${d}</option>`).join('')}</select></div>`+
+ tbl(['ID','Name','Designation','Department','Joined','Contact','Status',''],L.map(e=>[e.id,'<b>'+esc(e.name)+'</b>',esc(e.des),'<span class="tag">'+e.dept+'</span>',e.doj,esc(e.phone)+'<br><small>'+esc(e.email)+'</small>',stag(e.status),`<button class="btn g s" onclick="empForm('${e.id}')">Edit</button> <button class="btn d s adm" onclick="delEmp('${e.id}')">Delete</button>`]))+'</div>'},
+att(){const dh=Array.from({length:D},(_,i)=>`<th style="padding:9px 2px;text-align:center">${i+1}</th>`).join('');
+ const rows=LIST().map(e=>{const s=stats(e.id);return `<tr><td class="sticky"><b>${esc(e.name)}</b></td>${S.att[e.id].map((c,i)=>`<td style="padding:6px 2px"><button class="cell ${c}" onclick="cyc('${e.id}',${i})">${c}</button></td>`).join('')}<td>${s.w}</td><td>${s.p}</td><td>${s.ab}</td><td>${s.lv}</td><td>${s.late}</td><td><span class="tag ${s.pct>=90?'ok':s.pct>=80?'wa':'er'}">${s.pct.toFixed(1)}%</span></td></tr>`}).join('');
+ return head('Attendance Register',M+' · click any cell to change status','<span class="tag ok">P Present</span><span class="tag wa">LT Late</span><span class="tag er">A Absent</span><span class="tag">L Leave</span><span class="tag">WO Weekly off</span>')+`<div class="card tw"><table><thead><tr><th class="sticky">Employee</th>${dh}<th>Work days</th><th>Present</th><th>Absent</th><th>Leave</th><th>Late</th><th>Att %</th></tr></thead><tbody>${rows}</tbody></table></div><p class="sub">Attendance % = (Present + Late) ÷ Working days. Working days = ${D} days − weekly offs (Sundays).</p>`},
+lv(){const L5=isE?LIST():S.emps.slice(0,5);const ms=L5.map(e=>{const m={CL:0,SL:0,EL:0};S.leaves.filter(l=>l.emp==e.id&&l.from.startsWith('2026-11')).forEach(l=>m[l.type]+=days(l.from,l.to));return[e.name,m.CL,m.SL,m.EL,m.CL+m.SL+m.EL]});
+ return head('Leave Management','Casual, sick and earned leave with live balances','<button class="btn" onclick="lvForm()">+ Apply leave</button>')+`<div class="card"><h2>Leave balances (entitlement CL ${ENT.CL} · SL ${ENT.SL} · EL ${ENT.EL})</h2>`+tbl(['Employee','CL used','CL bal','SL used','SL bal','EL used','EL bal'],L5.map(e=>{const b=bal(e.id);return[esc(e.name),b.u.CL,'<b>'+b.b.CL+'</b>',b.u.SL,'<b>'+b.b.SL+'</b>',b.u.EL,'<b>'+b.b.EL+'</b>']}))+`</div><div class="two"><div class="card"><h2>Leave records</h2>`+tbl(['Employee','Type','From','To','Days',''],S.leaves.filter(l=>!isE||l.emp==SES.empId).map(l=>[l.emp,'<span class="tag">'+l.type+'</span>',l.from,l.to,days(l.from,l.to),`<button class="btn d s" onclick="delLv(${l.id})">✕</button>`]))+`</div><div class="card"><h2>Monthly leave summary · ${M}</h2>`+tbl(['Employee','CL','SL','EL','Total'],ms)+'</div></div>'},
+pay(){const R=payEmps().map(e=>({e,p:pay(e)})),t=k=>R.reduce((s,r)=>s+r.p[k],0);
+ return head('Payroll Management','Salary computation with PF, ESI and professional tax · '+M)+`<div class="card">`+tbl(['Employee','Basic','HRA 40%','Conv.','Special','Gross','LOP','PF 12%','ESI 0.75%','PT','Net pay'],R.map(r=>[esc(r.e.name),inr(r.p.b),inr(r.p.hra),inr(r.p.conv),inr(r.p.sp),inr(r.p.g),inr(r.p.lop),inr(r.p.pf),inr(r.p.esi),inr(r.p.pt),'<b>'+inr(r.p.net)+'</b>']).concat([['<b>Total</b>','','','','',inr(t('g')),inr(t('lop')),inr(t('pf')),inr(t('esi')),inr(t('pt')),'<b>'+inr(t('net'))+'</b>']]))+`</div><div class="card"><h2>Rules applied</h2><p class="sub" style="margin:0">PF: 12% of basic, wage ceiling ₹15,000. ESI: applicable when gross ≤ ₹21,000 (employee 0.75%, employer 3.25%). Professional tax ₹200 when gross &gt; ₹25,000. Loss of pay = gross ÷ 30 × absent days. Employer cost: PF ${inr(t('epf'))} · ESI ${inr(t('eesi'))}.</p></div>`},
+onb(){const E=S.emps.filter(e=>e.status=='Active');const DOC=[['offer','Offer letter issued & accepted'],['appt','Appointment letter signed'],['id','ID proof (Aadhaar / PAN)'],['addr','Address proof'],['edu','Education certificates'],['exp','Previous employment / relieving letter'],['bank','Bank details & cancelled cheque'],['pf','PF / UAN & ESI declaration'],['photo','Passport-size photographs'],['nda','NDA & policy acknowledgement']],IND=[['i1','Welcome kit & ID card issued'],['i2','Laptop, email & HRMS login created'],['i3','HR policy & code of conduct session'],['i4','Team introduction & buddy assigned'],['i5','Office tour, safety & IT security briefing'],['i6','30-day goals discussed with manager']];
+ const o=S.onb[oemp]||{},pc=l=>Math.round(l.filter(x=>o[x[0]]).length/l.length*100);
+ const list=l=>l.map(x=>`<label class="chk"><input type="checkbox" ${o[x[0]]?'checked':''} onchange="tick('${x[0]}',this.checked)">${x[1]}</label>`).join('');
+ return head('Employee Onboarding','Joining documents and induction checklists','<select onchange="oemp=this.value;render()">'+E.map(e=>`<option value="${e.id}" ${e.id==oemp?'selected':''}>${e.id} · ${esc(e.name)}</option>`).join('')+'</select>')+`<div class="two"><div class="card"><h2>Joining documents · ${pc(DOC)}%</h2><div class="pb"><i style="width:${pc(DOC)}%"></i></div>${list(DOC)}</div><div class="card"><h2>Induction checklist · ${pc(IND)}%</h2><div class="pb"><i style="width:${pc(IND)}%"></i></div>${list(IND)}</div></div>`},
+rep(){const T={master:'Employee master',att:'Monthly attendance',leave:'Leave summary',pay:'Payroll summary',nj:'Joiners & exits'};let h,r;
+ if(rtab=='master'){h=['ID','Name','Designation','Dept','DOJ','Status'];r=S.emps.map(e=>[e.id,e.name,e.des,e.dept,e.doj,e.status])}
+ else if(rtab=='att'){h=['ID','Name','Working days','Present','Absent','Leave','Late','Att %'];r=S.emps.map(e=>{const s=stats(e.id);return[e.id,e.name,s.w,s.p,s.ab,s.lv,s.late,s.pct.toFixed(1)+'%']})}
+ else if(rtab=='leave'){h=['ID','Name','CL bal','SL bal','EL bal'];r=S.emps.slice(0,5).map(e=>{const b=bal(e.id).b;return[e.id,e.name,b.CL,b.SL,b.EL]})}
+ else if(rtab=='pay'){h=['ID','Name','Gross','Deductions','Net'];r=payEmps().map(e=>{const p=pay(e);return[e.id,e.name,inr(p.g),inr(p.ded),inr(p.net)]})}
+ else{h=['ID','Name','Type','Date'];r=S.emps.filter(e=>e.doj.startsWith('2026-11')).map(e=>[e.id,e.name,'Joiner',e.doj]).concat(S.emps.filter(e=>e.exit).map(e=>[e.id,e.name,'Exit',e.exit]))}
+ window.RCSV=[h,...r].map(x=>x.map(c=>'"'+c+'"').join(',')).join('\n');
+ return head('HR Reports','Generated live from current data',`<button class="btn g" onclick="copyCsv()">Copy as CSV</button><button class="btn" onclick="print()">Print</button>`)+`<div class="bar">${Object.entries(T).map(([k,v])=>`<button class="btn ${k==rtab?'':'g'} s" onclick="rtab='${k}';render()">${v}</button>`).join('')}</div><div class="card"><h2>${T[rtab]} report · ${M}</h2>`+tbl(h,r.map(x=>x.map(esc)))+'</div>'},
+faq(){const F=[['How does an HRMS simplify HR operations?','It keeps employee records, attendance, leave, payroll and documents in one system, so data is entered once and flows everywhere. It automates calculations, approvals and reports, cuts manual errors and Excel duplication, and gives employees self-service access.'],['Payroll vs attendance management?','Attendance management records presence, absence, late marks, weekly offs and leave. Payroll takes that data (paid days, loss of pay, overtime) and converts it into gross pay, statutory deductions and net salary. Attendance is the input; payroll is the processed output.'],['How are PF and ESI handled in payroll?','PF: employee and employer each contribute 12% of basic (wage ceiling ₹15,000 for the standard cap). ESI applies where gross is ₹21,000 or less: 0.75% employee and 3.25% employer. Amounts are computed on payable days, deducted from net pay, and deposited with challans and returns every month.'],['How would you maintain employee data confidentiality?','Role-based access, strong passwords and MFA, audit logs, encrypted storage, masking of sensitive fields like bank and PAN, no sharing over personal email or chat, dummy data for testing, and following the data protection policy and need-to-know principle.'],['Steps to resolve attendance discrepancies?','1) Identify the mismatch from the register or biometric log. 2) Check supporting data such as leave, on-duty, or regularisation requests. 3) Confirm with the employee and reporting manager. 4) Correct the record with approval and an audit trail. 5) Reprocess attendance before payroll cut-off and note recurring causes.']];
+ return head('HRMS Workflow','Practical understanding · answers to the assessment questions')+F.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')+`<div class="card"><h2>End-to-end workflow</h2><p class="sub" style="margin:0">Onboarding → Employee master → Daily attendance → Leave approval → Attendance lock → Payroll processing (PF · ESI · PT) → Payslips &amp; reports → Exit &amp; settlement.</p></div>`}};
+function render(keep){nav();$('#app').innerHTML=V[view]();if(keep){const s=$('#sq');s.focus();s.setSelectionRange(99,99)}}
+function cyc(id,i){if(isE)return toast('Only HR/Admin can edit attendance');const o=['P','LT','A','L','WO'],a=S.att[id];a[i]=o[(o.indexOf(a[i])+1)%5];save();render()}
+function tick(k,v){(S.onb[oemp]=S.onb[oemp]||{})[k]=v?1:0;save();render()}
+function empForm(id){const e=S.emps.find(x=>x.id==id)||{name:'',des:'',dept:'HR',doj:'',phone:'',email:'',basic:20000,status:'Active'};
+ $('#dlg').innerHTML=`<h2>${id?'Edit':'Add'} employee</h2><form method="dialog" onsubmit="return false"><label>Full name<input id="f1" value="${esc(e.name)}"></label><label>Designation<input id="f2" value="${esc(e.des)}"></label><label>Department<select id="f3">${DEPTS.map(d=>`<option ${d==e.dept?'selected':''}>${d}</option>`).join('')}</select></label><label>Joining date<input type="date" id="f4" value="${e.doj}"></label><label>Phone<input id="f5" value="${esc(e.phone)}"></label><label>Email<input id="f6" value="${esc(e.email)}"></label><label>Basic salary (₹)<input type="number" id="f7" value="${e.basic}"></label><div class="bar" style="margin-top:16px"><button class="btn" onclick="saveEmp('${id||''}')">Save</button><button class="btn g" onclick="$('#dlg').close()">Cancel</button></div></form>`;$('#dlg').showModal()}
+function saveEmp(id){const v=n=>$('#f'+n).value.trim();if(!v(1)||!v(2)||!v(4)||!/^\+?[\d ]{8,15}$/.test(v(5))||!/^\S+@\S+\.\S+$/.test(v(6)))return toast('Please fill all fields with valid phone & email');
+ const d={name:v(1),des:v(2),dept:v(3),doj:v(4),phone:v(5),email:v(6),basic:+v(7)||0};
+ if(id)Object.assign(S.emps.find(x=>x.id==id),d);else{const nid='EMP'+String(S.emps.length+1).padStart(3,'0');S.emps.push({...d,id:nid,status:'Active',exit:''});S.att[nid]=Array.from({length:D},(_,i)=>new Date(2026,10,i+1).getDay()==0?'WO':'P')}
+ save();$('#dlg').close();render();toast('Employee saved')}
+function delEmp(id){if(confirm('Delete '+id+'?')){S.emps=S.emps.filter(e=>e.id!=id);delete S.att[id];S.leaves=S.leaves.filter(l=>l.emp!=id);save();render()}}
+function lvForm(){$('#dlg').innerHTML=`<h2>Apply leave</h2><form onsubmit="return false"><label>Employee<select id="l1">${(isE?LIST():S.emps.slice(0,5)).map(e=>`<option value="${e.id}">${e.id} · ${esc(e.name)}</option>`).join('')}</select></label><label>Type<select id="l2"><option value="CL">Casual (CL)</option><option value="SL">Sick (SL)</option><option value="EL">Earned (EL)</option></select></label><label>From<input type="date" id="l3" value="2026-11-27"></label><label>To<input type="date" id="l4" value="2026-11-27"></label><div class="bar" style="margin-top:16px"><button class="btn" onclick="addLv()">Submit</button><button class="btn g" onclick="$('#dlg').close()">Cancel</button></div></form>`;$('#dlg').showModal()}
+function addLv(){const l={id:Date.now(),emp:$('#l1').value,type:$('#l2').value,from:$('#l3').value,to:$('#l4').value};if(!l.from||!l.to||l.to<l.from)return toast('Enter a valid date range');
+ const n=days(l.from,l.to);if(n>bal(l.emp).b[l.type])return toast('Insufficient '+l.type+' balance');S.leaves.push(l);applyLeave(S,l);save();$('#dlg').close();render();toast('Leave recorded & attendance updated')}
+function delLv(id){S.leaves=S.leaves.filter(l=>l.id!=id);save();render()}
+async function copyCsv(){try{await navigator.clipboard.writeText(window.RCSV);toast('CSV copied to clipboard')}catch(e){toast('Copy not permitted here — use Print')}}
+NAV.push(['usr','🔐','Users & Access']);document.body.dataset.role=SES.role;
+const isE=SES.role=='employee',ALLOW=isE?['dash','att','lv','pay','faq']:SES.role=='hr'?NAV.map(n=>n[0]).filter(x=>x!='usr'):NAV.map(n=>n[0]),LIST=()=>isE?S.emps.filter(e=>e.id==SES.empId):S.emps;
+function logout(){localStorage.removeItem('pd_session');location.href='login.html'}
+function nav(){$('#nav').innerHTML='<div class="logo"><i>P</i>PeopleDesk</div><div style="padding:0 8px 14px;color:#fff"><b>'+esc(SES.name)+'</b><br><small style="color:var(--sbt)">'+SES.role.toUpperCase()+' PORTAL</small></div>'+NAV.filter(n=>ALLOW.includes(n[0])).map(n=>`<button class="${view==n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('')+'<div style="flex:1"></div><button onclick="theme()">◐ Toggle theme</button>'+(SES.role=='admin'?'<button onclick="if(confirm(\'Reset all demo data?\')){S=seed();save();render()}">↺ Reset demo data</button>':'')+'<button onclick="location.href=\'index.html\'">⌂ Home</button><button onclick="logout()">⏻ Logout</button>'}
+const banner=()=>`<div class="banner"><div><small>${new Date().toDateString()}</small><h1>Welcome back, ${esc(SES.name.split(' ')[0])} 👋</h1><p>${isE?'Your attendance, leave and payslip at a glance.':'HR operations snapshot for '+M}</p></div><span class="rolechip">${SES.role.toUpperCase()}</span></div>`;
+const dash0=V.dash;V.dash=function(){if(!isE)return dash0();const e=LIST()[0];if(!e)return banner()+'<div class="card">No employee profile is linked to this account yet.</div>';const s=stats(e.id),b=bal(e.id).b,p=pay(e);
+ return banner()+`<div class="grid"><div class="card kpi"><span>Attendance</span><b>${s.pct.toFixed(1)}%</b></div><div class="card kpi"><span>Days present</span><b>${s.p}/${s.w}</b></div><div class="card kpi"><span>Late marks</span><b>${s.late}</b></div><div class="card kpi"><span>Net pay</span><b>${inr(p.net)}</b></div></div><div class="card"><h2>My leave balance</h2><div class="grid" style="margin:0"><div><span class="tag">Casual</span> <b>${b.CL}</b> days</div><div><span class="tag">Sick</span> <b>${b.SL}</b> days</div><div><span class="tag">Earned</span> <b>${b.EL}</b> days</div></div></div><div class="card"><h2>My profile</h2>${tbl(['ID','Name','Designation','Department','Joined'],[[e.id,esc(e.name),esc(e.des),e.dept,e.doj]])}</div>`};
+let USERS=[];const getU=()=>USERS;
+V.usr=function(){const U=getU(),P=[['Dashboard','✔','✔','✔'],['Employee database','Full','Add / edit','—'],['Attendance','Edit all','Edit all','View own'],['Leave','Manage all','Manage all','Apply & view own'],['Payroll','All','All','Own payslip'],['Onboarding','✔','✔','—'],['Reports','✔','✔','—'],['Users & Access','✔','—','—'],['Delete employees / Reset data','✔','—','—']];
+ const st=s=>`<span class="tag ${s=='approved'?'ok':s=='pending'?'wa':'er'}">${s}</span>`;
+ return head('Users & Access','Approve new registrations and review role permissions')+`<div class="card"><h2>Accounts (${U.length})</h2>`+tbl(['Name','Email','Registered','Role','Department','Status',''],U.map((u,i)=>[esc(u.name),esc(u.email),u.created||'',u.status=='pending'?`<select id="ur${i}"><option value="employee" ${u.role=='employee'?'selected':''}>Employee</option><option value="hr" ${u.role=='hr'?'selected':''}>HR</option></select>`:String(u.role).toUpperCase(),u.status=='pending'?`<select id="ud${i}">${DEPTS.map(d=>`<option ${d==u.dept?'selected':''}>${d}</option>`).join('')}</select>`:u.dept,st(u.status),(u.status=='pending'?`<button class="btn s" onclick="usrAct(${i},'ok')">Approve</button> <button class="btn g s" onclick="usrAct(${i},'no')">Reject</button> `:'')+`<button class="btn d s" onclick="usrAct(${i},'del')">Delete</button>`]))+`</div><div class="card"><h2>Role permissions</h2>`+tbl(['Module','Admin','HR','Employee'],P)+'</div>'};
+function usrAct(i,a){const U=getU(),u=U[i];if(!u)return;
+ if(a=='del'){if(!confirm('Delete this account?'))return;U.splice(i,1)}
+ else if(a=='no')u.status='rejected';
+ else{u.role=$('#ur'+i).value;u.dept=$('#ud'+i).value;const n=Math.max(0,...S.emps.map(e=>+e.id.slice(3)))+1,id='EMP'+String(n).padStart(3,'0');
+  S.emps.push({id,name:u.name,des:u.role=='hr'?'HR Executive':'New Joiner',dept:u.dept,doj:new Date().toISOString().slice(0,10),phone:'+91 98000 00000',email:u.email,basic:20000,status:'Active',exit:''});
+  S.att[id]=Array.from({length:D},(_,k)=>new Date(2026,10,k+1).getDay()==0?'WO':'P');u.empId=id;u.status='approved';save()}
+ setU(U);render();toast('Updated')}
+
+const TOKEN=localStorage.getItem('pd_token');if(!TOKEN)location.replace('login.html');
+{const P=localStorage.getItem('pd_palette'),T=localStorage.getItem('pd_theme');if(P)document.documentElement.dataset.palette=P;if(T)document.documentElement.dataset.theme=T}
+const PAL=[['aurora','#4f46e5,#7c3aed'],['ocean','#0891b2,#2563eb'],['emerald','#059669,#0d9488'],['sunset','#f97316,#db2777']];
+function theme(){const r=document.documentElement,d=(r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))=='dark'?'light':'dark';r.dataset.theme=d;localStorage.setItem('pd_theme',d)}
+function setPalette(p){document.documentElement.dataset.palette=p;localStorage.setItem('pd_palette',p)}
+function logout(){localStorage.removeItem('pd_token');localStorage.removeItem('pd_session');location.href='login.html'}
+async function api(p,m='GET',b){let r;try{r=await fetch('/api'+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOKEN},body:b?JSON.stringify(b):undefined})}catch(e){toast('Cannot reach the server');throw e}
+ if(r.status==401){logout();throw new Error('Session expired')}const j=await r.json().catch(()=>({}));if(!r.ok){toast(j.error||'Request failed');throw new Error(j.error)}return j}
+async function load(){const d=await api('/bootstrap');S={emps:d.employees.map(e=>({...e,exit:e.exit_date})),att:d.attendance,leaves:d.leaves.map(l=>({id:l.id,emp:l.emp_id,type:l.type,from:l.from_date,to:l.to_date})),onb:d.onboarding};USERS=d.users||[]}
+const refresh=async()=>{await load();render()};
+function nav(){$('#nav').innerHTML='<div class="logo"><i>P</i>PeopleDesk</div><div style="padding:0 8px 14px;color:#fff"><b>'+esc(SES.name)+'</b><br><small style="color:var(--sbt)">'+SES.role.toUpperCase()+' PORTAL</small></div>'+NAV.filter(n=>ALLOW.includes(n[0])).map(n=>`<button class="${view==n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('')+'<div style="flex:1"></div><div class="pal" style="padding:6px 12px">'+PAL.map(x=>`<b title="${x[0]}" onclick="setPalette('${x[0]}')" style="background:linear-gradient(135deg,${x[1]})"></b>`).join('')+'</div><button onclick="theme()">◐ Light / Dark</button>'+(SES.role=='admin'?'<button onclick="if(confirm(\'Reset database to demo data?\'))api(\'/reset\',\'POST\',{}).then(refresh)">↺ Reset demo data</button>':'')+'<button onclick="location.href=\'index.html\'">⌂ Home</button><button onclick="logout()">⏻ Logout</button>'}
+async function cyc(id,i){if(isE)return toast('Only HR/Admin can edit attendance');const o=['P','LT','A','L','WO'],n=o[(o.indexOf(S.att[id][i])+1)%5];S.att[id][i]=n;render();try{await api('/attendance','PUT',{emp_id:id,date:'2026-11-'+String(i+1).padStart(2,'0'),status:n})}catch(e){refresh()}}
+async function tick(k,v){try{await api('/onboarding/'+oemp,'PUT',{item:k,done:v?1:0});(S.onb[oemp]=S.onb[oemp]||{})[k]=v?1:0;render()}catch(e){}}
+async function saveEmp(id){const v=n=>$('#f'+n).value.trim();if(!v(1)||!v(2)||!v(4)||!/^\+?[\d ]{8,15}$/.test(v(5))||!/^\S+@\S+\.\S+$/.test(v(6)))return toast('Please fill all fields with valid phone & email');
+ const d={name:v(1),des:v(2),dept:v(3),doj:v(4),phone:v(5),email:v(6),basic:+v(7)||0};try{await(id?api('/employees/'+id,'PUT',d):api('/employees','POST',d));$('#dlg').close();await refresh();toast('Employee saved')}catch(e){}}
+async function delEmp(id){if(!confirm('Delete '+id+'?'))return;try{await api('/employees/'+id,'DELETE');await refresh()}catch(e){}}
+async function addLv(){const l={emp_id:$('#l1').value,type:$('#l2').value,from:$('#l3').value,to:$('#l4').value};if(!l.from||!l.to||l.to<l.from)return toast('Enter a valid date range');
+ try{await api('/leaves','POST',l);$('#dlg').close();await refresh();toast('Leave recorded & attendance updated')}catch(e){}}
+async function delLv(id){try{await api('/leaves/'+id,'DELETE');await refresh()}catch(e){}}
+async function usrAct(i,a){const u=USERS[i];if(!u)return;try{
+ if(a=='del'){if(!confirm('Delete this account?'))return;await api('/users/'+u.id,'DELETE')}
+ else if(a=='no')await api('/users/'+u.id+'/reject','PUT',{});
+ else await api('/users/'+u.id+'/approve','PUT',{role:$('#ur'+i).value,dept:$('#ud'+i).value});
+ await refresh();toast('Updated')}catch(e){}}
+load().then(render).catch(()=>{});
+</script></body></html>
